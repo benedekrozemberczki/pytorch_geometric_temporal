@@ -48,6 +48,12 @@ PyTorch Geometric Temporal offers data iterators for spatio-temporal datasets wh
 - ``DynamicGraphTemporalSignal`` - Is designed for **temporal signals** defined on a **dynamic** graph.
 - ``DynamicGraphStaticSignal`` - Is designed for **static signals** defined on a **dynamic** graph.
 
+For dynamic graph iterators, including the batched and heterogeneous variants,
+pass ``None`` as ``edge_weights`` (or ``edge_weight_dicts`` for heterogeneous
+graphs) when every snapshot is unweighted. A sequence with individual
+``None`` entries is also supported when only some snapshots are unweighted.
+The resulting snapshots omit the optional ``edge_attr`` field for those edges.
+
 Temporal Data Snapshots
 ^^^^^^^^^^^^^^^^^^^^^^^
 

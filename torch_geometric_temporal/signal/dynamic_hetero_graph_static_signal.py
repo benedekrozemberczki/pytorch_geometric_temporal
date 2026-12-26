@@ -23,7 +23,8 @@ class DynamicHeteroGraphStaticSignal(object):
         edge_index_dicts (Sequence of dictionaries where keys=Tuples and values=Numpy arrays):
          Sequence of relation type tuples and their edge index tensors.
         edge_weight_dicts (Sequence of dictionaries where keys=Tuples and values=Numpy arrays):
-         Sequence of relation type tuples and their edge weight tensors.
+         Sequence of relation type tuples and their edge weight tensors, or None
+         when all snapshots are unweighted. Individual snapshots may also use None.
         feature_dict (Dictionary of keys=Strings and values=Numpy arrays): Node type tuples
          and their node feature tensor.
         target_dicts (Sequence of dictionaries where keys=Strings and values=Numpy arrays):
@@ -35,13 +36,17 @@ class DynamicHeteroGraphStaticSignal(object):
     def __init__(
         self,
         edge_index_dicts: Edge_Indices,
-        edge_weight_dicts: Edge_Weights,
+        edge_weight_dicts: Union[Edge_Weights, None],
         feature_dict: Node_Feature,
         target_dicts: Targets,
         **kwargs: Additional_Features
     ):
         self.edge_index_dicts = edge_index_dicts
-        self.edge_weight_dicts = edge_weight_dicts
+        self.edge_weight_dicts = (
+            [None] * len(edge_index_dicts)
+            if edge_weight_dicts is None
+            else edge_weight_dicts
+        )
         self.feature_dict = feature_dict
         self.target_dicts = target_dicts
         self.additional_feature_keys = []
