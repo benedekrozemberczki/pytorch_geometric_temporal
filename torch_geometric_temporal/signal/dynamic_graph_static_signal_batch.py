@@ -23,7 +23,8 @@ class DynamicGraphStaticSignalBatch(object):
 
     Args:
         edge_indices (Sequence of Numpy arrays): Sequence of edge index tensors.
-        edge_weights (Sequence of Numpy arrays): Sequence of edge weight tensors.
+        edge_weights (Sequence of Numpy arrays or None): Sequence of edge weight
+            tensors. Use None for all snapshots or for individual unweighted snapshots.
         feature (Numpy array): Node feature tensor.
         targets (Sequence of Numpy arrays): Sequence of node label (target) tensors.
         batches (Sequence of Numpy arrays): Sequence of batch index tensors.
@@ -33,14 +34,16 @@ class DynamicGraphStaticSignalBatch(object):
     def __init__(
         self,
         edge_indices: Edge_Indices,
-        edge_weights: Edge_Weights,
+        edge_weights: Union[Edge_Weights, None],
         feature: Node_Feature,
         targets: Targets,
         batches: Batches,
         **kwargs: Additional_Features
     ):
         self.edge_indices = edge_indices
-        self.edge_weights = edge_weights
+        self.edge_weights = (
+            [None] * len(edge_indices) if edge_weights is None else edge_weights
+        )
         self.feature = feature
         self.targets = targets
         self.batches = batches
